@@ -58,8 +58,11 @@ var app = builder.Build();
 app.UseMiddleware<Notification.API.Middleware.RequestLoggingMiddleware>();
 
 app.UseMiddleware<Notification.API.Middleware.ExceptionHandlingMiddleware>();
-app.UseSwagger();
-app.UseSwaggerUI();
+if (app.Environment.IsDevelopment() || app.Configuration.GetValue<bool>("Swagger:Enabled"))
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
 app.UseCors("Frontend");
 app.UseAuthentication();
 app.UseAuthorization();

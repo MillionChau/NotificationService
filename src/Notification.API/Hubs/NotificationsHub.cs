@@ -23,7 +23,7 @@ public class NotificationsHub : Hub
             await Groups.AddToGroupAsync(Context.ConnectionId, $"user-{userId}");
         }
 
-        if (Context.User?.IsInRole("Admin") == true)
+        if (Context.User?.IsInRole("Admin") == true || Context.User?.IsInRole("Moderator") == true)
         {
             await Groups.AddToGroupAsync(Context.ConnectionId, "admins");
         }
@@ -41,7 +41,7 @@ public class NotificationsHub : Hub
             await Groups.RemoveFromGroupAsync(Context.ConnectionId, $"user-{userId}");
         }
 
-        if (Context.User?.IsInRole("Admin") == true)
+        if (Context.User?.IsInRole("Admin") == true || Context.User?.IsInRole("Moderator") == true)
         {
             await Groups.RemoveFromGroupAsync(Context.ConnectionId, "admins");
         }
