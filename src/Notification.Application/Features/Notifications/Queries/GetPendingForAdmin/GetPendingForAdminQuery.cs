@@ -7,7 +7,7 @@ using Notification.Domain.Contracts;
 namespace Notification.Application.Features.Notifications.Queries.GetPendingForAdmin;
 
 /// <summary>
-/// Hàng chờ "báo cáo chờ duyệt" cho Admin (bám UC-23 CommunityService) —
+/// Hàng chờ "báo cáo chờ duyệt" cho Admin (bám UC-23 CommunityService) -
 /// chỉ trả notification type PendingReport, cũ nhất lên đầu, phân trang.
 /// </summary>
 public record GetPendingForAdminQuery(int Page = 1, int PageSize = 20)

@@ -32,7 +32,7 @@ public class SignalRNotifier : IRealTimeNotifier
     }
 }
 
-/// <summary>Payload realtime gửi client — giống NotificationDto + RecipientId để route group.</summary>
+/// <summary>Payload realtime gửi client - giống NotificationDto + RecipientId để route group.</summary>
 public class NotificationPayload
 {
     public Guid Id { get; set; }

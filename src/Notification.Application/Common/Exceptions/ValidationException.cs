@@ -1,6 +1,6 @@
 namespace Notification.Application.Common.Exceptions;
 
-/// <summary>Validation exception tối giản theo FluentValidation — giống CommunityService.</summary>
+/// <summary>Validation exception tối giản theo FluentValidation - giống CommunityService.</summary>
 public class ValidationException : Exception
 {
     public IDictionary<string, string[]> Errors { get; }

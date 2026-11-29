@@ -24,7 +24,7 @@ public class AdminNotificationsController : ControllerBase
         _mediator = mediator;
     }
 
-    /// <summary>Hàng chờ báo cáo chờ duyệt — cũ nhất lên đầu, phân trang.</summary>
+    /// <summary>Hàng chờ báo cáo chờ duyệt - cũ nhất lên đầu, phân trang.</summary>
     [HttpGet("pending-reports")]
     public async Task<ActionResult<ResponseModel<PagedResponse<PendingReportDto>>>> GetPendingReports(
         [FromQuery] int page = 1, [FromQuery] int pageSize = 20, CancellationToken cancellationToken = default)

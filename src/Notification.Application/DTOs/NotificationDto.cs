@@ -15,7 +15,7 @@ public class NotificationDto
     public DateTime? ReadAt { get; set; }
 }
 
-/// <summary>Đếm thông báo chưa đọc của user — badge trên navbar.</summary>
+/// <summary>Đếm thông báo chưa đọc của user - badge trên navbar.</summary>
 public class UnreadCountDto
 {
     public int UnreadCount { get; set; }
@@ -35,7 +35,7 @@ public class PendingReportDto
     public Guid PostId { get; set; }
     public Guid ReporterId { get; set; }
 
-    /// <summary>Id của notification trong queue — dùng khi Admin bấm "mở" để mark read.</summary>
+    /// <summary>Id của notification trong queue - dùng khi Admin bấm "mở" để mark read.</summary>
     public Guid NotificationId { get; set; }
 
     public string Content { get; set; } = string.Empty;
@@ -44,7 +44,7 @@ public class PendingReportDto
     public DateTime CreatedAt { get; set; }
 }
 
-/// <summary>Số báo cáo đang chờ duyệt — badge cho Admin.</summary>
+/// <summary>Số báo cáo đang chờ duyệt - badge cho Admin.</summary>
 public class PendingReportCountDto
 {
     public int PendingCount { get; set; }

@@ -1,7 +1,7 @@
 namespace Notification.Domain.Enums;
 
 /// <summary>
-/// Loại thông báo — bám theo các use case tương tác trực tiếp với người dùng
+/// Loại thông báo - bám theo các use case tương tác trực tiếp với người dùng
 /// (SRS CommunityService: like, comment, reply, share, report) + thông báo hệ thống.
 /// </summary>
 public enum NotificationType
@@ -27,6 +27,6 @@ public enum NotificationType
     /// <summary>Loại dự phòng cho thông báo hệ thống (chào mừng, bảo trì...).</summary>
     System = 99,
 
-    /// <summary>Báo cáo vi phạm chờ Admin duyệt — hàng chờ quản trị (UC-23).</summary>
+    /// <summary>Báo cáo vi phạm chờ Admin duyệt - hàng chờ quản trị (UC-23).</summary>
     PendingReport = 100
 }

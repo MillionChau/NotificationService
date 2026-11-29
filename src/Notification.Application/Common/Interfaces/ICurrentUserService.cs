@@ -6,6 +6,6 @@ public interface ICurrentUserService
     Guid? UserId { get; }
     string? UserName { get; }
     bool IsAuthenticated { get; }
-    /// <summary>Role đầu tiên trong token (Admin/User) — dùng [Authorize(Roles="Admin")].</summary>
+    /// <summary>Role đầu tiên trong token (Admin/User) - dùng [Authorize(Roles="Admin")].</summary>
     string? Role { get; }
 }
