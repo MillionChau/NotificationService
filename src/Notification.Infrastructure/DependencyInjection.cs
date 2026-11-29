@@ -30,7 +30,7 @@ public static class DependencyInjection
         services.AddHttpContextAccessor();
         services.AddScoped<ICurrentUserService, CurrentUserService>();
 
-        // JWT — contract khớp IdentityService
+        // JWT - contract khớp IdentityService
         var jwtSettings = new JwtSettings();
         configuration.GetSection(JwtSettings.SectionName).Bind(jwtSettings);
         services.AddSingleton(jwtSettings);
@@ -56,7 +56,7 @@ public static class DependencyInjection
                 NameClaimType = ClaimTypes.NameIdentifier
             };
 
-            // SignalR WebSocket không gửi được header Authorization → nhận token từ query string
+            // SignalR WebSocket không gửi được header Authorization -> nhận token từ query string
             options.Events = new JwtBearerEvents
             {
                 OnMessageReceived = context =>

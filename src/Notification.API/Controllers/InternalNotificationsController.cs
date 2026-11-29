@@ -68,7 +68,7 @@ public class InternalNotificationsController : ControllerBase
         _repository.AddRange(created);
         await _repository.SaveChangesAsync(cancellationToken);
 
-        // Broadcast realtime — mỗi thông báo tới đúng group user-{recipientId}
+        // Broadcast realtime - mỗi thông báo tới đúng group user-{recipientId}
         foreach (var n in created)
         {
             await _hubContext.Clients
@@ -87,7 +87,7 @@ public class InternalNotificationsController : ControllerBase
         return Ok(new { createdCount = created.Count });
     }
 
-    /// <summary>Map entity → payload realtime cho client.</summary>
+    /// <summary>Map entity -> payload realtime cho client.</summary>
     private static object ToPayload(NotificationEntity n) => new
     {
         n.Id,
@@ -101,7 +101,7 @@ public class InternalNotificationsController : ControllerBase
         n.CreatedAt
     };
 
-    /// <summary>Admin đã review xong báo cáo → đánh dấu các notification PendingReport của report đó là đã đọc.</summary>
+    /// <summary>Admin đã review xong báo cáo -> đánh dấu các notification PendingReport của report đó là đã đọc.</summary>
     [HttpPut("resolve-pending")]
     public async Task<IActionResult> ResolvePending(
         [FromBody] ResolvePendingReportRequest request,

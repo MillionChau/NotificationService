@@ -28,7 +28,7 @@ builder.Services.AddSwaggerGen(options =>
 builder.Services.AddSignalR();
 builder.Services.AddScoped<IRealTimeNotifier, SignalRNotifier>();
 
-// CORS — origin đọc từ cấu hình (Cors__AllowedOrigins); SignalR cần AllowCredentials
+// CORS - origin đọc từ cấu hình (Cors__AllowedOrigins); SignalR cần AllowCredentials
 // Đọc danh sách origin từ cấu hình: Cors__AllowedOrigins="https://a.com,https://b.com"
 // (hoặc dạng mảng Cors__AllowedOrigins__0, __1...). Mặc định giữ origin dev cũ.
 var corsRaw = builder.Configuration["Cors:AllowedOrigins"];
@@ -58,8 +58,11 @@ var app = builder.Build();
 app.UseMiddleware<Notification.API.Middleware.RequestLoggingMiddleware>();
 
 app.UseMiddleware<Notification.API.Middleware.ExceptionHandlingMiddleware>();
-app.UseSwagger();
-app.UseSwaggerUI();
+if (app.Environment.IsDevelopment() || app.Configuration.GetValue<bool>("Swagger:Enabled"))
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
 app.UseCors("Frontend");
 app.UseAuthentication();
 app.UseAuthorization();

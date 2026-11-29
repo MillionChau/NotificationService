@@ -12,7 +12,7 @@ public interface INotificationRepository
 
     Task<int> CountUnreadAsync(Guid recipientId, CancellationToken cancellationToken = default);
 
-    /// <summary>Tất cả thông báo chưa đọc của user — dùng cho "đánh dấu tất cả đã đọc".</summary>
+    /// <summary>Tất cả thông báo chưa đọc của user - dùng cho "đánh dấu tất cả đã đọc".</summary>
     Task<IReadOnlyList<NotificationEntity>> GetUnreadByRecipientAsync(Guid recipientId, CancellationToken cancellationToken = default);
 
     Task SaveChangesAsync(CancellationToken cancellationToken = default);
@@ -20,7 +20,7 @@ public interface INotificationRepository
     /// <summary>Thêm nhiều thông báo cùng lúc (batch ingestion từ service khác).</summary>
     void AddRange(IEnumerable<NotificationEntity> notifications);
 
-    /// <summary>Admin đã xử lý báo cáo → đánh dấu mọi PendingReport của report này là đã đọc (rời hàng chờ).</summary>
+    /// <summary>Admin đã xử lý báo cáo -> đánh dấu mọi PendingReport của report này là đã đọc (rời hàng chờ).</summary>
     Task MarkPendingReportResolvedAsync(Guid reportId, CancellationToken cancellationToken = default);
 
     Task<NotificationEntity?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default);

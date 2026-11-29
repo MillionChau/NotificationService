@@ -32,7 +32,7 @@ public class NotificationsController : ControllerBase
         return Ok(result);
     }
 
-    /// <summary>Số thông báo chưa đọc — badge navbar (FR-31).</summary>
+    /// <summary>Số thông báo chưa đọc - badge navbar (FR-31).</summary>
     [HttpGet("me/unread-count")]
     public async Task<ActionResult<ResponseModel<UnreadCountDto>>> GetUnreadCount(CancellationToken cancellationToken)
     {

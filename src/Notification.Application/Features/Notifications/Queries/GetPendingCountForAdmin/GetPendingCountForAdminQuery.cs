@@ -5,7 +5,7 @@ using Notification.Domain.Contracts;
 
 namespace Notification.Application.Features.Notifications.Queries.GetPendingCountForAdmin;
 
-/// <summary>Số báo cáo đang chờ duyệt + báo cũ nhất đã chờ bao lâu — badge cho Admin (UC-23).</summary>
+/// <summary>Số báo cáo đang chờ duyệt + báo cũ nhất đã chờ bao lâu - badge cho Admin (UC-23).</summary>
 public record GetPendingCountForAdminQuery : IRequest<ResponseModel<PendingReportCountDto>>;
 
 public class GetPendingCountForAdminQueryHandler : IRequestHandler<GetPendingCountForAdminQuery, ResponseModel<PendingReportCountDto>>

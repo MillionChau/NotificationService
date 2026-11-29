@@ -1,6 +1,6 @@
 namespace Notification.Application.Common.Models;
 
-/// <summary>Kết quả phân trang chuẩn — giống PagedResponse của CommunityService.</summary>
+/// <summary>Kết quả phân trang chuẩn - giống PagedResponse của CommunityService.</summary>
 public class PagedResponse<T>
 {
     public IReadOnlyList<T> Items { get; set; } = Array.Empty<T>();

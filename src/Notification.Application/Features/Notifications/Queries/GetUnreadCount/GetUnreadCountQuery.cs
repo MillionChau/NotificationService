@@ -6,7 +6,7 @@ using Notification.Domain.Contracts;
 
 namespace Notification.Application.Features.Notifications.Queries.GetUnreadCount;
 
-/// <summary>Đếm thông báo chưa đọc của user hiện tại — badge trên navbar (FR-31).</summary>
+/// <summary>Đếm thông báo chưa đọc của user hiện tại - badge trên navbar (FR-31).</summary>
 public record GetUnreadCountQuery : IRequest<ResponseModel<UnreadCountDto>>;
 
 public class GetUnreadCountQueryHandler : IRequestHandler<GetUnreadCountQuery, ResponseModel<UnreadCountDto>>

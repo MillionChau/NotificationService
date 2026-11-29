@@ -6,8 +6,8 @@ namespace Notification.API.Hubs;
 /// <summary>
 /// Hub realtime notification (FR-34: nhận thông báo realtime).
 /// Group:
-///   - "user-{userId}" : mọi thông báo cá nhân — tự tham gia khi kết nối.
-///   - "admins"        : Admin kết nối với JWT role Admin — nhận hàng chờ duyệt realtime.
+///   - "user-{userId}" : mọi thông báo cá nhân - tự tham gia khi kết nối.
+///   - "admins"        : Admin kết nối với JWT role Admin - nhận hàng chờ duyệt realtime.
 /// Xác thực: JWT qua query string ?access_token=... (xử lý trong DependencyInjection Infrastructure).
 /// </summary>
 [Authorize]
@@ -23,7 +23,7 @@ public class NotificationsHub : Hub
             await Groups.AddToGroupAsync(Context.ConnectionId, $"user-{userId}");
         }
 
-        if (Context.User?.IsInRole("Admin") == true)
+        if (Context.User?.IsInRole("Admin") == true || Context.User?.IsInRole("Moderator") == true)
         {
             await Groups.AddToGroupAsync(Context.ConnectionId, "admins");
         }
@@ -41,7 +41,7 @@ public class NotificationsHub : Hub
             await Groups.RemoveFromGroupAsync(Context.ConnectionId, $"user-{userId}");
         }
 
-        if (Context.User?.IsInRole("Admin") == true)
+        if (Context.User?.IsInRole("Admin") == true || Context.User?.IsInRole("Moderator") == true)
         {
             await Groups.RemoveFromGroupAsync(Context.ConnectionId, "admins");
         }

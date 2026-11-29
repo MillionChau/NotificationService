@@ -8,7 +8,7 @@ using Notification.Domain.Contracts;
 
 namespace Notification.Application.Features.Notifications.Commands.MarkAsRead;
 
-/// <summary>Đánh dấu một thông báo là đã đọc (FR-32) — chỉ người nhận mới được phép.</summary>
+/// <summary>Đánh dấu một thông báo là đã đọc (FR-32) - chỉ người nhận mới được phép.</summary>
 public record MarkAsReadCommand(Guid Id) : IRequest<ResponseModel<MarkReadResultDto>>;
 
 public class MarkAsReadCommandValidator : AbstractValidator<MarkAsReadCommand>

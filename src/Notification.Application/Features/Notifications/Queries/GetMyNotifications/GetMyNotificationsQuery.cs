@@ -9,7 +9,7 @@ using Notification.Domain.Contracts;
 namespace Notification.Application.Features.Notifications.Queries.GetMyNotifications;
 
 /// <summary>
-/// Danh sách thông báo của user hiện tại (FR-30: xem danh sách thông báo) —
+/// Danh sách thông báo của user hiện tại (FR-30: xem danh sách thông báo) -
 /// mới nhất trước, phân trang, lọc theo trạng thái đã đọc.
 /// </summary>
 public record GetMyNotificationsQuery(int Page = 1, int PageSize = 20, bool? IsRead = null)

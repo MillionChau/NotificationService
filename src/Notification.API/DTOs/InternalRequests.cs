@@ -14,13 +14,13 @@ public class NotificationIngestItem
     public string? ActorName { get; set; }
 }
 
-/// <summary>Batch ingestion — 1 request tạo nhiều thông báo (vd 1 like → notify author, notify group).</summary>
+/// <summary>Batch ingestion - 1 request tạo nhiều thông báo (vd 1 like -> notify author, notify group).</summary>
 public class IngestNotificationsRequest
 {
     public List<NotificationIngestItem> Items { get; set; } = new();
 }
 
-/// <summary>Admin đã xử lý báo cáo → gỡ khỏi hàng chờ PendingReport.</summary>
+/// <summary>Admin đã xử lý báo cáo -> gỡ khỏi hàng chờ PendingReport.</summary>
 public class ResolvePendingReportRequest
 {
     public Guid ReportId { get; set; }

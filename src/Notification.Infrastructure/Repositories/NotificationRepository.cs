@@ -7,7 +7,7 @@ using NotificationEntity = Notification.Domain.Entities.Notification;
 namespace Notification.Infrastructure.Repositories;
 
 /// <summary>
-/// Repository Notification — trả tuple thay vì IQueryable để giữ biên Application↔Infrastructure rõ ràng.
+/// Repository Notification - trả tuple thay vì IQueryable để giữ biên Application<->Infrastructure rõ ràng.
 /// </summary>
 public class NotificationRepository : INotificationRepository
 {
