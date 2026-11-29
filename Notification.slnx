@@ -5,4 +5,7 @@
     <Project Path="src/Notification.Domain/Notification.Domain.csproj" />
     <Project Path="src/Notification.Infrastructure/Notification.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Notification.UnitTests/Notification.UnitTests.csproj" />
+  </Folder>
 </Solution>
