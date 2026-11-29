@@ -14,7 +14,7 @@ namespace Notification.API.Controllers;
 /// </summary>
 [ApiController]
 [Route("api/admin/notifications")]
-[Authorize(Roles = "Admin")]
+[Authorize(Roles = "Admin,Moderator")]
 public class AdminNotificationsController : ControllerBase
 {
     private readonly ISender _mediator;
